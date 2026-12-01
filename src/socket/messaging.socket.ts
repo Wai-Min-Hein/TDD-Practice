@@ -23,7 +23,7 @@ export function registerMessagingSocket(io: Server): void {
         const room = socket.data.roomName as string | undefined;
         const author = socket.data.participantName as string | undefined;
         if (!room || !author) return;
-        sendMessage.handlee({ roomName: room, participantName: author, text: command.text });
+        sendMessage.handlee({ roomName: room, participantName: author, text: command.text }); 
         acknowledge();
       },
     );
