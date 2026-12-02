@@ -8,7 +8,7 @@ export class SendMessageHandler {
     participantName: string;
     text: string;
   }): void {
-    this.broadcaster.broadcast(command.roomName, {
+    this.broadcaster.broadcaste(command.roomName, {
       author: command.participantName,
       text: command.text,
     });
