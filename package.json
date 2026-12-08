@@ -10,6 +10,7 @@
     "dev": "tsx watch main.ts",
     "test": "vitest run",
     "test:e2e": "vitest run tests/e2e",
+    "test:unit": "vitest run tests/unit",
     "test:e2e:watch": "vitest tests/e2e",
     "typecheck": "tsc --noEmit"
   },
