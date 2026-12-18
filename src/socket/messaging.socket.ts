@@ -1,13 +1,18 @@
 import type { Server } from "socket.io";
 import { SocketIoRoomMembership } from "../adapters/socket-io-room-membership";
 import { SocketIoMessageBroadcaster } from "../adapters/socket-io-message-broadcaster";
+import { InMemoryRoomPollRepository } from "../adapters/in-memory-room-poll.repository";
 import { SendMessageService } from "../services/send-message.service";
 import { JoinRoomService } from "../services/join-room.service";
+import { RoomPollService } from "../services/room-poll.service";
 import type { MessageRepository } from "../ports/message-repository";
+import { registerRoomPollSocket } from "./room-poll.socket";
 
 export function registerMessagingSocket(io: Server, repository: MessageRepository): void {
   const sendMessage = new SendMessageService(repository, new SocketIoMessageBroadcaster(io));
+  const roomPolls = new RoomPollService(new InMemoryRoomPollRepository());
   io.on("connection", (socket) => {
+    registerRoomPollSocket(socket, roomPolls);
     socket.on(
       "join-room",
       (
